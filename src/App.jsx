@@ -1,18 +1,23 @@
+import { useState } from 'react'
 
 import './App.css'
-import Footer from './Footer/Footer'
-import Home from './Home/Home'
+import Header from './Components/Header'
 import ProductSection from './ProductSection/ProductSection'
+import Home from './Home/Home'
 import SocialSection from './SocialSection/SocialSection'
+import Footer from './Footer/Footer'
+
 
 function App() {
 
   return (
     <>
-      <Home/>
+      <Header/>
+      <Home />
       <ProductSection/>
       <SocialSection/>
       <Footer/>
+      
     </>
   )
 }
