@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "./ProductSection.css";
@@ -12,8 +13,8 @@ import radiator from "../assets/radiator.jpg";
 import grease from "../assets/grease.jpg";
 
 const productsRow1 = [
-  { img: diesel, title: "Diesel Engine Oils" },
-  { img: motorcycle, title: "Motor Cycle Oils" },
+  { img: diesel, title: "Diesel Engine Oils", link: "/diesel-oils" }, // <-- Added link
+  { img: motorcycle, title: "Motor Cycle Oils", link: "/motorcycle"},
   { img: car, title: "Passenger Car Motor Oils" },
 ];
 
@@ -32,19 +33,28 @@ const ProductSection = () => {
   return (
     <section className="product-section">
       <h2 className="section-title" data-aos="fade-down">
-        Masterline Product Line
+        Niyoline Product Line
       </h2>
 
       {/* First Row (3 items) */}
       <div className="product-row row-3">
         {productsRow1.map((item, index) => (
           <div
-            className="product-card"
+            className="product-card" style={{backgroundColor:'white', borderRadius:'50px'}}
             key={index}
             data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
           >
-            <img src={item.img} alt={item.title} />
-            <h3>{item.title}</h3>
+            {item.link ? (
+              <Link to={item.link} className="product-link">
+                <img src={item.img} alt={item.title} />
+                <h3>{item.title}</h3>
+              </Link>
+            ) : (
+              <>
+                <img src={item.img} alt={item.title} />
+                <h3>{item.title}</h3>
+              </>
+            )}
           </div>
         ))}
       </div>
@@ -53,7 +63,7 @@ const ProductSection = () => {
       <div className="product-row row-4">
         {productsRow2.map((item, index) => (
           <div
-            className="product-card"
+            className="product-card" style={{backgroundColor:'white', borderRadius:'50px'}}
             key={index}
             data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
           >

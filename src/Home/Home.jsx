@@ -44,22 +44,29 @@ const Home = () => {
 
   return (
     <div className="home-wrapper">
-      {/* Carousel */}
-      <div className="home-container">
-        {images.map((img, index) => (
-          <div
-            key={index}
-            className={`slide ${index === current ? "active" : ""}`}
-            style={{ backgroundImage: `url(${img})` }}
-          />
-        ))}
-
-        <div className="overlay">
-          <h1 className="home-title">Welcome to Our Website</h1>
+      {/* Top Section with Text + Carousel */}
+      <div className="hero-section">
+        {/* Left Box (Text & Buttons) */}
+        <div className="hero-left">
+          <h1 className="home-title">Niyoline - Crafted with Grace</h1>
+          <p className="home-caption">
+            Your trusted partner in high-quality lubricants and engine oils.
+          </p>
           <div className="buttons">
             <button className="btn btn-primary">Our Products</button>
             <button className="btn btn-secondary">Contact Us</button>
           </div>
+        </div>
+
+        {/* Right Box (Carousel) */}
+        <div className="hero-right">
+          {images.map((img, index) => (
+            <div
+              key={index}
+              className={`slide ${index === current ? "active" : ""}`}
+              style={{ backgroundImage: `url(${img})` }}
+            />
+          ))}
         </div>
       </div>
 
@@ -72,9 +79,9 @@ const Home = () => {
           <img src={aboutImg} alt="About Us" />
         </div>
         <div className={`about-right ${isVisible ? "slide-in-right" : ""}`}>
-          <h2>MASTERLINE ENGINE OILS</h2>
+          <h2>NIYOLINE ENGINE OILS</h2>
           <p>
-            At Masterline Lubricants Pvt. Ltd, we are driven by a singular
+            At Niyoline Lubricants Pvt. Ltd, we are driven by a singular
             vision: to be a leading force in the lubricants industry, not just
             in India, but globally. For over two decades, we have been crafting
             top-quality industrial and automotive lubricants under the brand
