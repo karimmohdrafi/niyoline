@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
+=======
+// import { useState } from 'react'
+>>>>>>> pradeep
 
 // Components
 import Home from "./Home/Home";
@@ -26,6 +30,7 @@ const HomePage = () => {
 
 function App() {
   return (
+<<<<<<< HEAD
     <Router basename="/niyoline">
       <Routes>
         {/* Home Page (default route) */}
@@ -41,6 +46,17 @@ function App() {
       </Routes>
     </Router>
   );
+=======
+    <>
+      <Header/>
+      {/* <Home /> */}
+      {/* <ProductSection/> */}
+      {/* <SocialSection/> */}
+      {/* <Footer/> */}
+      
+    </>
+  )
+>>>>>>> pradeep
 }
 
 export default App;

@@ -1,7 +1,12 @@
 import React, { useEffect } from "react";
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
+=======
+// import AOS from "aos";
+// import "aos/dist/aos.css";
+>>>>>>> pradeep
 import "./ProductSection.css";
 
 import diesel from "../assets/diesel.jpg";
