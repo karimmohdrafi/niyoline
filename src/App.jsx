@@ -1,4 +1,4 @@
-import { useState } from 'react'
+// import { useState } from 'react'
 
 import './App.css'
 import Header from './Components/Header'
@@ -13,10 +13,10 @@ function App() {
   return (
     <>
       <Header/>
-      <Home />
-      <ProductSection/>
-      <SocialSection/>
-      <Footer/>
+      {/* <Home /> */}
+      {/* <ProductSection/> */}
+      {/* <SocialSection/> */}
+      {/* <Footer/> */}
       
     </>
   )

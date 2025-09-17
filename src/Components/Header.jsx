@@ -9,6 +9,7 @@ import {
   FaGlobe,
   FaPhone,
   FaInstagram,
+  FaSearch,
 } from "react-icons/fa";
 import { TfiEmail } from "react-icons/tfi";
 import { FaPhoneVolume } from "react-icons/fa6";
@@ -18,18 +19,30 @@ import "./Header.css";
 
 function Header() {
   const [showSearch, setShowSearch] = useState(false);
-  const [query, setQuery] = useState(""); 
+  const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
-     const [isOpend, setIsOpend] = useState(false);
   const handleSearch = (e) => {
     e.preventDefault();
     alert(`Searching for: ${query}`);
   };
 
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const [openMenus, setOpenMenus] = useState({});
+
+  const toggleSubmenu = (menuName) => {
+    setOpenMenus((prev) => ({
+      ...prev,
+      [menuName]: !prev[menuName], 
+    }));
+  };
+
   return (
     <>
       <header>
+        {/*======================================= TOP-BAR SECTION CODE ======================================= */}
+
         <div className="top-bar">
           <div className="top-right">
             <a href="#" className="facebook-icon">
@@ -44,8 +57,13 @@ function Header() {
           </div>
         </div>
 
+        {/*======================================= MIDDLE-BAR SECTION CODE ======================================= */}
+
         <div className="middle-bar">
-          <img src="./src/Components/Assets/Niyoline-Logo.jpg" alt="" />
+          <div className="logo">
+            <img src="./src/Components/Assets/Niyoline-Logo.jpg" alt="Logo" />
+            <h2>Niyoline</h2>
+          </div>
 
           <div className="info">
             <div className="email-info">
@@ -64,6 +82,8 @@ function Header() {
             </div>
           </div>
         </div>
+
+        {/*======================================= BOTTOM-BAR SECTION CODE ======================================= */}
 
         <div className="bottom-bar">
           <nav>
@@ -175,14 +195,14 @@ function Header() {
             </ul>
           </nav>
 
+          {/*========================================= SEARCH ICON AND SEARCH BOX ================================== */}
+
           <div className="search-container">
-            {/* Search Icon */}
             <BiSearchAlt
               className="search-icon"
               onClick={() => setShowSearch(!showSearch)}
             />
 
-            {/* Search Box (toggle) */}
             {showSearch && (
               <form className="search-box" onSubmit={handleSearch}>
                 <input
@@ -196,11 +216,10 @@ function Header() {
             )}
           </div>
 
-          {/*============================ HAMBURGER ICON AND SIDEBAR ========================== */}
+          {/*====================================== HAMBURGER ICON AND SIDEBAR ======================================= */}
 
           <FaBars className="hamburger-icon" onClick={() => setIsOpen(true)} />
 
-          {/* Sidebar */}
           <div className={`sidebar ${isOpen ? "open" : ""}`}>
             <div className="sidebar-header">
               <FaTimes
@@ -252,43 +271,272 @@ function Header() {
             </div>
           </div>
 
+          {/*============================= RESPONSIVE HAMBURGER EFFECT SECTION ========================*/}
 
-{/* Top mobile header with hamburger/cross + search */}
-      <div className="mobile-header">
-        {/* Toggle between Hamburger and Cross */}
-        {isOpen ? (
-          <FaTimes
-            className="closed-icon"
-            onClick={() => setIsOpend(false)}
-          />
-        ) : (
-          <FaBars
-            className="hamburger-icon"
-            onClick={() => setIsOpend(true)}
-          />
-        )}
+          <div className="header2">
+            {/* Top Bar */}
+            <div className="mobile-topbar">
+              {!menuOpen ? (
+                <div className="toggle-btn" onClick={() => setMenuOpen(true)}>
+                  <FaBars />
+                </div>
+              ) : (
+                <div className="toggle-btn" onClick={() => setMenuOpen(false)}>
+                  <FaTimes />
+                </div>
+              )}
+              
+                <BiSearchAlt
+                  className="search-icon2"
+                  onClick={() => setShowSearch(!showSearch)}
+                />
 
-        <BiSearchAlt className="search-icon" />
-      </div>
+                {showSearch && (
+                  <form className="search-box2" onSubmit={handleSearch}>
+                    <input
+                      type="text"
+                      placeholder="Search..."
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      autoFocus
+                    />
+                  </form>
+                )}
+              
+            </div>
 
-      {/* Sidebar menu */}
-      <div className={`mobile-sidebar ${isOpend ? "open" : ""}`}>
-        <ul>
-          <li onClick={() => setIsOpend(false)}>HOME</li>
-          <li onClick={() => setIsOpend(false)}>
-            ABOUT US <span className="plus">+</span>
-          </li>
-          <li onClick={() => setIsOpend(false)}>MOTORSPORTS & PERFORMANCE</li>
-          <li onClick={() => setIsOpend(false)}>
-            PRODUCTS <span className="plus">+</span>
-          </li>
-          <li onClick={() => setIsOpend(false)}>BECOME DISTRIBUTORS</li>
-          <li onClick={() => setIsOpend(false)}>
-            OIL RECOMMENDATION <span className="plus">+</span>
-          </li>
-          <li onClick={() => setIsOpend(false)}>CONTACT US</li>
-        </ul>
-      </div>
+            {/* Mobile Menu */}
+            {menuOpen && (
+              <div className="mobile-menu">
+                <ul>
+                  <li>HOME</li>
+
+                  {/* About Us dropdown */}
+                  <li
+                    className="submenu-parent"
+                    onClick={() => toggleSubmenu("about")}
+                  >
+                    ABOUT US
+                    <span className="arrow">
+                      {openMenus["about"] ? " ⮝" : " ⮟"}
+                    </span>
+                    {openMenus["about"] && (
+                      <ul className="submenu">
+                        <li>ABOUT</li>
+                        <li>MANAGEMENT</li>
+                        <li>CSR-NIYOLINE FOUNDATION</li>
+                        <li>PHOTO GALLERY</li>
+                        <li>NIYOLINE EXPRESS</li>
+                      </ul>
+                    )}
+                  </li>
+
+                  <li>MOTORSPORTS & PERFORMANCE</li>
+
+                  {/* Products double dropdown */}
+                  <li
+                    className="submenu-parent"
+                    onClick={() => toggleSubmenu("products")}
+                  >
+                    PRODUCTS
+                    <span className="arrow">
+                      {openMenus["products"] ? " ⮝" : " ⮟"}
+                    </span>
+                    {openMenus["products"] && (
+                      <ul className="submenu">
+                        {/* Diesel */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("diesel");
+                          }}
+                        >
+                          DIESEL ENGINE OIL
+                          <span className="arrow">
+                            {openMenus["diesel"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["diesel"] && (
+                            <ul className="submenu nested">
+                              <li>TURBO SPECIAL CI-4 PLUS</li>
+                              <li>TURBO SPECIAL CI-4</li>
+                              <li>TURBO SPECIAL CF-4</li>
+                              <li>DIESEL SPECIAL CF-4</li>
+                              <li>POWER PLUS CF-4</li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Passenger Car */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("passenger");
+                          }}
+                        >
+                          PASSENGER CAR MOTOR OILS
+                          <span className="arrow">
+                            {openMenus["passenger"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["passenger"] && (
+                            <ul className="submenu nested">
+                              <li>SYNTH PLUS 5W-40</li>
+                              <li>SYNTH PLUS 5W-30</li>
+                              <li>SPEED PLUS</li>
+                              <li>TURBO SPECIAL CI-4</li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Motorcycle */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("motorcycle");
+                          }}
+                        >
+                          MOTORCYCLE OILS
+                          <span className="arrow">
+                            {openMenus["motorcycle"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["motorcycle"] && (
+                            <ul className="submenu nested">
+                              <li>F1 4T 20W-40 API SN</li>
+                              <li>F1 4T 15W-50 API SN</li>
+                              <li>EXTREME F1 4T 20W-40 API SN</li>
+                              <li>MLN 4T 20W-40 API SL</li>
+                              <li>MLN 4T 10W-30 API SL</li>
+                              <li>MLN 4T 20W-50 API SL</li>
+                              <li>SYNTH 4T 10W-40 API SN</li>
+                              <li>SCOOTEK 4T SCOOTER OIL SPI SN</li>
+                              <li>NIYOLINE RACING 2T</li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Gear */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("gear");
+                          }}
+                        >
+                          GEAR OIL
+                          <span className="arrow">
+                            {openMenus["gear"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["gear"] && (
+                            <ul className="submenu nested">
+                              <li>UNIVERSAL TRACTOR TRANSMISSION OIL</li>
+                              <li>GEAR EP 140</li>
+                              <li>GEAR EP 90</li>
+                              <li>GEAR EP 75W-90</li>
+                              <li>GEAR EP 80W-90</li>
+                              <li>GEAR EP 85-140</li>
+                              <li>
+                                AUTOMATIC TRANSMISSION AND POWER STEERING FLUID
+                              </li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Hydraulic */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("hydraulic");
+                          }}
+                        >
+                          HYDRAULIC OIL
+                          <span className="arrow">
+                            {openMenus["hydraulic"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["hydraulic"] && (
+                            <ul className="submenu nested">
+                              <li>HYDRAULIC AW 32</li>
+                              <li>HYDRAULIC AW 46</li>
+                              <li>HYDRAULIC AW 68</li>
+                              <li>HYDRAULIC HLP 32</li>
+                              <li>HYDRAULIC HLP 46</li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Radiator */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("radiator");
+                          }}
+                        >
+                          RADIATOR COOLANTS
+                          <span className="arrow">
+                            {openMenus["radiator"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["radiator"] && (
+                            <ul className="submenu nested">
+                              <li>MASTERCOOL 1:7</li>
+                              <li>COOLANT 1:3</li>
+                              <li>READY COOL</li>
+                            </ul>
+                          )}
+                        </li>
+
+                        {/* Greases */}
+                        <li
+                          className="submenu-parent"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSubmenu("greases");
+                          }}
+                        >
+                          GREASES
+                          <span className="arrow">
+                            {openMenus["greases"] ? " ⮝" : " ⮟"}
+                          </span>
+                          {openMenus["greases"] && (
+                            <ul className="submenu nested">
+                              <li>LONGLIFE 100K (BLUE)</li>
+                              <li>LONGLIFE 60K (RED)</li>
+                              <li>MP-3 GREASE | Multi Purpose Grease</li>
+                            </ul>
+                          )}
+                        </li>
+                      </ul>
+                    )}
+                  </li>
+
+                  <li>BECOME DISTRIBUTORS</li>
+
+                  {/* Oil dropdown */}
+                  <li
+                    className="submenu-parent"
+                    onClick={() => toggleSubmenu("oil")}
+                  >
+                    OIL RECOMMENDATION
+                    <span className="arrow">
+                      {openMenus["oil"] ? " ⮝" : " ⮟"}
+                    </span>
+                    {openMenus["oil"] && (
+                      <ul className="submenu">
+                        <li>PASSENGER CAR</li>
+                        <li>MOTORCYCLE $ SCOOTER</li>
+                        <li>TRACTIOR</li>
+                      </ul>
+                    )}
+                  </li>
+
+                  <li>CONTACT US</li>
+                </ul>
+              </div>
+            )}
+          </div>
+          {/* ================================================================================= */}
         </div>
       </header>
     </>
